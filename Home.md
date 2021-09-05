@@ -2,6 +2,6 @@ Welcome to the WPFUtility wiki!
 
 Table of content :
 
-- [ViewModel bases](#)
+- [ViewModel classes](#)
 - [Collection views](#)
 - [Controls](#)
