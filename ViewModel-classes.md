@@ -149,7 +149,7 @@ protected override Dictionary<string, PropertyDetails> SpecialProperties { get; 
 };
 ```
 
- - `startEditing` and `revertEditing` : these are only used by for the purpose of the `IEditableObject` interface. In some cases, an edition is not just changing the value of a property, but rather changing stuff inside the current value of the property. It may be the case for collections.
+ - `startEditing` and `revertEditing` : these are only used by the `IEditableObject` interface. In some cases, an edition is not just changing the value of a property, but rather changing stuff inside the current value of the property. It may be the case for collections.
 
 Take for example the following property :
 ```csharp
