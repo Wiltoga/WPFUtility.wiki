@@ -161,7 +161,7 @@ It has no `set`, so the value can not be changed. So to handle a possible revert
 protected override Dictionary<string, PropertyDetails> SpecialProperties { get; } = new Dictionary<string, PropertyDetails>
 {
     {
-        nameof(Name),
+        nameof(Children),
         new PropertyDetails(
             startEditing:(object sender, object value, DataHolder holder) =>
             {
@@ -177,7 +177,7 @@ The `DataHolder` will keep stored the value given to him, that you will be able 
 protected override Dictionary<string, PropertyDetails> SpecialProperties { get; } = new Dictionary<string, PropertyDetails>
 {
     {
-        nameof(Name),
+        nameof(Children),
         new PropertyDetails(
             startEditing:(object sender, object value, DataHolder holder) =>
             {
@@ -202,7 +202,7 @@ Important note : For any `ICollection<T>`, there are build-in methods to handle 
 protected override Dictionary<string, PropertyDetails> SpecialProperties { get; } = new Dictionary<string, PropertyDetails>
 {
     {
-        nameof(Name),
+        nameof(Children),
         new PropertyDetails(
             startEditing:CollectionEditionDelegate.StartEditing<PersonViewModel>,
             revertEditing:CollectionEditionDelegate.RevertEditing<PersonViewModel>)
