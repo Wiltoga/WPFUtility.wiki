@@ -209,3 +209,61 @@ protected override Dictionary<string, PropertyDetails> SpecialProperties { get; 
     }
 };
 ```
+
+## `PropertyChangedPropagator`
+
+Now this one is a more specific case, that even I don't know why I wrote this thing. Basically, Any property of a class that inherits this will be tracked if it has an `INotifyPropertyChanged` value. If it does, it just trigger the changes as himself.
+
+Example :
+```csharp
+public class PersonViewModel : PropertyChangedPropagator
+{
+    private string name;
+    private PersonViewModel? parent1;
+
+    public string Name
+    {
+        get
+        {
+            return name;
+        }
+        set
+        {
+            name = value;
+            OnPropertyChanged(nameof(Name));
+        }
+    }
+
+    public PersonViewModel? Parent1
+    {
+        get
+        {
+            return parent1;
+        }
+        set
+        {
+            parent1 = value;
+            OnPropertyChanged(nameof(Parent1));
+        }
+    }
+}
+```
+
+Any change to the value of `Parent1` will be triggered by the main person, with the name "`Parent1.Name`" (if the name got changed). One issue someone can get into, is if there are two classes that has a property targeting each other, making an infinite amount of triggered events, probably crashing due to lack of memory to store the string at some point. To avoid this, mark the property with `PropagatorIgnoreAttribute` :
+```csharp
+[PropagatorIgnore]
+public PersonViewModel? Parent1
+{
+    get
+    {
+        return parent1;
+    }
+    set
+    {
+        parent1 = value;
+        OnPropertyChanged(nameof(Parent1));
+    }
+}
+```
+
+And that's it for this one, maybe someone will find a use for this one.
