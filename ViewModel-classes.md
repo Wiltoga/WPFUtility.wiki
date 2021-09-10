@@ -56,7 +56,7 @@ public int Age
 }
 ```
 
-As said, the default value is `null`. So to fix this, we have to look on `SpecialProperties`. This dictioànnary has a property identifier as the key, and a `PropertyDetails` object for special data attached to the property. Here is the constructor :
+As said, the default value is `null`. So to fix this, we have to look on `SpecialProperties`. This dictionnary has a property identifier as the key, and a `PropertyDetails` object for special data attached to the property. Here is the constructor :
 
 ```csharp
 public PropertyDetails(
