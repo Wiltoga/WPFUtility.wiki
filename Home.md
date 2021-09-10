@@ -3,5 +3,5 @@ Welcome to the WPFUtility wiki!
 Table of content :
 
 - [ViewModel classes](viewmodel-classes)
-- [Collection views](#)
+- [Collection views](collections)
 - [Controls](#)
