@@ -16,12 +16,6 @@ public static void Test()
     MessageBox.Show(string.Join('\n', People), "people");
     MessageBox.Show(string.Join('\n', new SetCollectionView(People)), "set collection over people");
 }
-
-protected override void OnStartup(StartupEventArgs e)
-{
-    base.OnStartup(e);
-    Test();
-}
 ```
 
 Result :
