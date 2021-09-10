@@ -1,4 +1,4 @@
-In the `Collections` namespace is a bunch of collection claases used as views, to provide more control over `ItemsControl` for example :
+In the `Collections` namespace is a bunch of collection classes used as views, to provide more control over `ItemsControl` for example :
 
 - [`CollectionSourceWrapper`](CollectionSourceWrapper)
 - [`SetCollectionView`](SetCollectionView)
