@@ -123,3 +123,89 @@ protected override Dictionary<string, PropertyDetails> SpecialProperties { get; 
     }
 };
 ```
+
+ - `validationRule` : a method executed to returns a list of the different errors in the value :
+```csharp
+// The error type for an empty Name
+private static readonly Error EmptyNameError = new Error(0, $"{nameof(Name)} can not be null or empty");
+
+protected override Dictionary<string, PropertyDetails> SpecialProperties { get; } = new Dictionary<string, PropertyDetails>
+{
+    {
+        nameof(Name),
+        new PropertyDetails(
+            validationRule: value =>
+            {
+                var str = (string)value;
+                if (string.IsNullOrEmpty(str))
+                    return new[] // we have to return a list since INotifyDataErrorInfo handle multiple errors
+                    {
+                        EmptyNameError
+                    };
+                else
+                    return null; // no errors, we return either null, or an empty list
+            })
+    }
+};
+```
+
+ - `startEditing` and `revertEditing` : these are only used by for the purpose of the `IEditableObject` interface. In some cases, an edition is not just changing the value of a property, but rather changing stuff inside the current value of the property. It may be the case for collections.
+
+Take for example the following property :
+```csharp
+public ObservableCollection<PersonViewModel> Children { get; } = new ObservableCollection<PersonViewModel>();
+```
+
+It has no `set`, so the value can not be changed. So to handle a possible revert by calling `CancelEdit()`, you will have to provide a way to store the state of the property. To store this data, use the `startEditing` parameter :
+```csharp
+protected override Dictionary<string, PropertyDetails> SpecialProperties { get; } = new Dictionary<string, PropertyDetails>
+{
+    {
+        nameof(Name),
+        new PropertyDetails(
+            startEditing:(object sender, object value, DataHolder holder) =>
+            {
+                var array = (ObservableCollection<PersonViewModel>)value;
+                holder.Data = array.ToArray();
+            })
+    }
+};
+```
+
+The `DataHolder` will keep stored the value given to him, that you will be able to use later. But we also have to provide a way to recover the stored data. We then use the `revertEditing` parameter :
+```csharp
+protected override Dictionary<string, PropertyDetails> SpecialProperties { get; } = new Dictionary<string, PropertyDetails>
+{
+    {
+        nameof(Name),
+        new PropertyDetails(
+            startEditing:(object sender, object value, DataHolder holder) =>
+            {
+                var array = (ObservableCollection<PersonViewModel>)value;
+                holder.Data = array.ToArray();
+            },
+            revertEditing:(object sender, object value, DataHolder holder) =>
+            {
+                var array = (ObservableCollection<PersonViewModel>)value;
+                array.Clear(); // we remove the current values
+                foreach (var item in (IEnumerable<PersonViewModel>)holder.Data)
+                {
+                    array.Add(item); // and we add the old values one by one
+                }
+            })
+    }
+};
+```
+
+Important note : For any `ICollection<T>`, there are build-in methods to handle the dataholder : `CollectionEditionDelegate.StartEditing` and `CollectionEditionDelegate.RevertEditing`. To use them, simply write this :
+```csharp
+protected override Dictionary<string, PropertyDetails> SpecialProperties { get; } = new Dictionary<string, PropertyDetails>
+{
+    {
+        nameof(Name),
+        new PropertyDetails(
+            startEditing:CollectionEditionDelegate.StartEditing<PersonViewModel>,
+            revertEditing:CollectionEditionDelegate.RevertEditing<PersonViewModel>)
+    }
+};
+```
